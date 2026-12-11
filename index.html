@@ -1,0 +1,893 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillTrack | Learn Smarter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="landingPage" class="landing-page">
+    <header class="landing-header">
+        <a class="landing-brand" href="#home" aria-label="SkillTrack home">
+            <span class="landing-brand-mark">S</span>
+            <span>SkillTrack</span>
+        </a>
+
+        <nav class="landing-nav" aria-label="Landing page navigation">
+            <a href="#home" class="active">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="landing-header-actions">
+            <button id="landingThemeButton" class="landing-theme-button"
+                type="button" aria-label="Switch to dark mode">🌙</button>
+            <button class="landing-button landing-button-small" type="button"
+                data-open-dashboard>Get Started</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="landing-hero">
+            <div class="landing-hero-copy">
+                <div class="landing-eyebrow">
+                    <span aria-hidden="true">✦</span>
+                    Your personal learning workspace
+                </div>
+                <h1>Learn Smarter.<br><span>Stay Consistent.</span><br>Achieve More.</h1>
+                <p>
+                    Turn your study goals into clear daily actions with one focused
+                    dashboard for tasks, planning, progress, and rewards.
+                </p>
+                <div class="landing-hero-actions">
+                    <button class="landing-button" type="button" data-open-dashboard>
+                        Get Started <span aria-hidden="true">→</span>
+                    </button>
+                    <a class="landing-button landing-button-secondary" href="#features">
+                        Explore Features <span aria-hidden="true">↓</span>
+                    </a>
+                </div>
+                <div class="landing-proof" aria-label="SkillTrack core benefits">
+                    <span><strong>✓</strong> One simple workspace</span>
+                    <span><strong>✓</strong> Local data storage</span>
+                    <span><strong>✓</strong> No account required</span>
+                </div>
+            </div>
+
+            <div class="landing-preview" aria-label="SkillTrack dashboard preview">
+                <div class="preview-glow preview-glow-one"></div>
+                <div class="preview-glow preview-glow-two"></div>
+                <div class="preview-window">
+                    <div class="preview-window-bar">
+                        <div class="preview-dots" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span>SkillTrack Dashboard</span>
+                        <span class="preview-user" aria-hidden="true">AS</span>
+                    </div>
+                    <div class="preview-layout">
+                        <aside class="preview-sidebar" aria-hidden="true">
+                            <strong>S</strong>
+                            <span class="active">⌂</span>
+                            <span>✓</span>
+                            <span>□</span>
+                            <span>★</span>
+                        </aside>
+                        <div class="preview-content">
+                            <div class="preview-heading">
+                                <div>
+                                    <small>YOUR WORKSPACE</small>
+                                    <strong>Good morning, Alex</strong>
+                                </div>
+                                <span>Dec 11</span>
+                            </div>
+                            <div class="preview-stats">
+                                <div><small>Tasks</small><strong>12</strong></div>
+                                <div><small>Completed</small><strong>8</strong></div>
+                                <div><small>XP</small><strong>80</strong></div>
+                            </div>
+                            <div class="preview-main-grid">
+                                <div class="preview-chart-card">
+                                    <div class="preview-card-heading">
+                                        <strong>Weekly Activity</strong>
+                                        <small>This week</small>
+                                    </div>
+                                    <div class="preview-chart" aria-hidden="true">
+                                        <span style="height: 38%"></span>
+                                        <span style="height: 56%"></span>
+                                        <span style="height: 44%"></span>
+                                        <span style="height: 78%"></span>
+                                        <span style="height: 62%"></span>
+                                        <span style="height: 88%"></span>
+                                        <span class="active" style="height: 72%"></span>
+                                    </div>
+                                </div>
+                                <div class="preview-tasks-card">
+                                    <div class="preview-card-heading">
+                                        <strong>Today's Tasks</strong>
+                                        <small>3 pending</small>
+                                    </div>
+                                    <div class="preview-task done"><span>✓</span><p>Review SQL joins</p></div>
+                                    <div class="preview-task"><span></span><p>Practice Python loops</p></div>
+                                    <div class="preview-task"><span></span><p>Build weekly report</p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="preview-float preview-float-xp">
+                    <span>✦</span>
+                    <div><strong>+10 XP</strong><small>Task completed</small></div>
+                </div>
+                <div class="preview-float preview-float-streak">
+                    <span>🔥</span>
+                    <div><strong>7 day streak</strong><small>Keep it going</small></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="landing-section landing-features">
+            <div class="landing-section-heading">
+                <p>EVERYTHING YOU NEED TO GROW</p>
+                <h2>One workspace. Better learning habits.</h2>
+                <span>
+                    SkillTrack brings your planning, progress, and motivation together
+                    without adding unnecessary complexity.
+                </span>
+            </div>
+
+            <div class="landing-feature-grid">
+                <article class="landing-feature-card">
+                    <div class="landing-feature-icon">✓</div>
+                    <h3>Smart Task Management</h3>
+                    <p>Create, organize, filter, complete, and edit learning tasks in one clear list.</p>
+                    <span>Stay focused on what matters</span>
+                </article>
+                <article class="landing-feature-card">
+                    <div class="landing-feature-icon">□</div>
+                    <h3>Study Planner &amp; Calendar</h3>
+                    <p>Schedule work by date, set priorities, and spot overdue or upcoming deadlines.</p>
+                    <span>Plan with confidence</span>
+                </article>
+                <article class="landing-feature-card">
+                    <div class="landing-feature-icon">▥</div>
+                    <h3>Weekly Learning Analytics</h3>
+                    <p>See your completed tasks across the last seven days and understand your momentum.</p>
+                    <span>Turn activity into insight</span>
+                </article>
+                <article class="landing-feature-card">
+                    <div class="landing-feature-icon">★</div>
+                    <h3>XP Points &amp; Achievements</h3>
+                    <p>Earn XP, grow through levels, and unlock badges as your consistency builds.</p>
+                    <span>Celebrate steady progress</span>
+                </article>
+                <article class="landing-feature-card">
+                    <div class="landing-feature-icon">✦</div>
+                    <h3>AI Study Assistant</h3>
+                    <p>Get local smart suggestions for study plans, next tasks, progress, and goal breakdowns.</p>
+                    <span>Make your next step clearer</span>
+                </article>
+                <article class="landing-feature-card">
+                    <div class="landing-feature-icon">◎</div>
+                    <h3>Personalized Dashboard</h3>
+                    <p>Keep goals, streaks, settings, and learning data together in a workspace made for you.</p>
+                    <span>Everything in one place</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="landing-section landing-how">
+            <div class="landing-section-heading">
+                <p>HOW IT WORKS</p>
+                <h2>Build momentum in three simple steps.</h2>
+            </div>
+
+            <div class="landing-steps">
+                <article>
+                    <span class="landing-step-number">01</span>
+                    <div class="landing-step-icon">＋</div>
+                    <h3>Add your learning tasks</h3>
+                    <p>Capture what you want to learn and organize it by category.</p>
+                </article>
+                <article>
+                    <span class="landing-step-number">02</span>
+                    <div class="landing-step-icon">□</div>
+                    <h3>Plan and stay consistent</h3>
+                    <p>Schedule priorities, follow deadlines, and complete focused work.</p>
+                </article>
+                <article>
+                    <span class="landing-step-number">03</span>
+                    <div class="landing-step-icon">↗</div>
+                    <h3>Track your growth</h3>
+                    <p>Review analytics, earn XP, unlock achievements, and keep improving.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="about" class="landing-section landing-about">
+            <div class="landing-about-card">
+                <div class="landing-about-copy">
+                    <p>ABOUT SKILLTRACK</p>
+                    <h2>Designed for progress, not pressure.</h2>
+                    <p>
+                        SkillTrack is a focused student productivity dashboard built to
+                        make learning plans easier to manage and progress easier to see.
+                        It keeps the essentials close at hand so you can spend less time
+                        organizing and more time learning.
+                    </p>
+                    <button class="landing-button" type="button" data-open-dashboard>
+                        Open Your Dashboard <span aria-hidden="true">→</span>
+                    </button>
+                </div>
+                <div class="landing-about-visual" aria-hidden="true">
+                    <div class="about-ring ring-one"></div>
+                    <div class="about-ring ring-two"></div>
+                    <div class="about-ring ring-three"></div>
+                    <span>✦</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="landing-cta">
+            <p>READY WHEN YOU ARE</p>
+            <h2>Make your next learning session count.</h2>
+            <button class="landing-button landing-button-light" type="button" data-open-dashboard>
+                Get Started with SkillTrack <span aria-hidden="true">→</span>
+            </button>
+        </section>
+    </main>
+
+    <footer class="landing-footer">
+        <div>
+            <a class="landing-brand" href="#home">
+                <span class="landing-brand-mark">S</span>
+                <span>SkillTrack</span>
+            </a>
+            <p>A focused student productivity dashboard for meaningful learning.</p>
+        </div>
+        <div class="landing-footer-links">
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <button type="button" data-open-dashboard>Dashboard</button>
+        </div>
+        <p class="landing-footer-copy">Built for consistent learning ✦ SkillTrack</p>
+    </footer>
+</div>
+
+<div id="dashboardApp" class="app" hidden>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-mark">S</span>
+            <span>SkillTrack</span>
+        </div>
+
+        <p class="menu-label">MENU</p>
+        <nav>
+            <a href="#overview" class="nav-link active">
+                <span class="nav-icon" aria-hidden="true">⌂</span>
+                <span>Overview</span>
+            </a>
+            <a href="#tasks" class="nav-link">
+                <span class="nav-icon" aria-hidden="true">✓</span>
+                <span>My Tasks</span>
+            </a>
+            <a href="#planner" class="nav-link">
+                <span class="nav-icon" aria-hidden="true">□</span>
+                <span>Study Planner</span>
+            </a>
+            <a href="#goals" class="nav-link">
+                <span class="nav-icon" aria-hidden="true">◎</span>
+                <span>Learning Goals</span>
+            </a>
+            <a href="#progress" class="nav-link">
+                <span class="nav-icon" aria-hidden="true">▥</span>
+                <span>Progress</span>
+            </a>
+            <a href="#achievements" class="nav-link">
+                <span class="nav-icon" aria-hidden="true">★</span>
+                <span>Achievements</span>
+            </a>
+            <a href="#assistant" class="nav-link">
+                <span class="nav-icon" aria-hidden="true">✦</span>
+                <span>AI Study Assistant</span>
+            </a>
+            <a href="#settings" class="nav-link">
+                <span class="nav-icon" aria-hidden="true">⚙</span>
+                <span>Profile &amp; Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="sidebar-spark" aria-hidden="true">✦</span>
+            <p>Weekly focus</p>
+            <strong>Small steps, lasting growth.</strong>
+            <div class="sidebar-progress" aria-hidden="true"><span></span></div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-title">
+                <p class="eyebrow">STUDENT WORKSPACE</p>
+                <h1>Dashboard</h1>
+                <button id="backToLanding" class="dashboard-home-link" type="button">
+                    ← Back to home
+                </button>
+            </div>
+
+            <div class="topbar-actions">
+                <label class="search-field" for="taskSearch">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="taskSearch" type="search"
+                        placeholder="Search your tasks..." aria-label="Search tasks">
+                </label>
+
+                <div class="current-date">
+                    <span>Today</span>
+                    <strong id="currentDate">—</strong>
+                </div>
+
+                <button id="notificationButton" class="icon-button notification-button"
+                    type="button" aria-label="View notifications" aria-expanded="false">
+                    <span aria-hidden="true">♢</span>
+                    <span id="notificationDot" class="notification-dot" aria-hidden="true"></span>
+                </button>
+
+                <button class="profile" type="button" data-profile-settings
+                    aria-label="Open profile and settings">
+                    <div class="avatar" aria-hidden="true">AS</div>
+                    <div>
+                        <strong id="profileName">Alex Student</strong>
+                        <span>Learning journey</span>
+                    </div>
+                </button>
+
+                <button id="themeButton" class="theme-button" type="button"
+                    aria-label="Switch to dark mode">🌙</button>
+            </div>
+
+            <div id="notificationPanel" class="notification-panel" hidden>
+                <strong>You're on track</strong>
+                <p id="notificationMessage">Complete a task to update your weekly learning activity.</p>
+            </div>
+        </header>
+
+        <section id="overview" class="welcome-card">
+            <div class="welcome-copy">
+                <p class="eyebrow" id="greeting">WELCOME BACK!</p>
+                <h2>Ready to make progress today?</h2>
+                <p>Focus on one meaningful task and turn today's effort into long-term growth.</p>
+                <a href="#tasks" class="welcome-action">Plan today's learning <span>→</span></a>
+            </div>
+            <div class="welcome-visual" aria-hidden="true">
+                <div class="visual-orbit orbit-one"></div>
+                <div class="visual-orbit orbit-two"></div>
+                <div class="visual-center">✦</div>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-icon stat-icon-purple" aria-hidden="true">✓</div>
+                <div class="stat-copy">
+                    <span>Total Tasks</span>
+                    <h2 id="totalTasks">0</h2>
+                    <p>All your learning tasks</p>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon stat-icon-green" aria-hidden="true">◉</div>
+                <div class="stat-copy">
+                    <span>Completed</span>
+                    <h2 id="completedTasks">0</h2>
+                    <p>Tasks you've finished</p>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon stat-icon-blue" aria-hidden="true">↗</div>
+                <div class="stat-copy">
+                    <span>Completion Rate</span>
+                    <h2 id="completionRate">0%</h2>
+                    <p>Your overall progress</p>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon stat-icon-orange" aria-hidden="true">♨</div>
+                <div class="stat-copy">
+                    <span>Current Streak</span>
+                    <h2 id="streakCount">0</h2>
+                    <p>Days of consistent learning</p>
+                </div>
+            </article>
+        </section>
+
+        <section class="gamification-overview" aria-label="Learning rewards summary">
+            <article class="xp-card">
+                <div class="xp-card-icon" aria-hidden="true">✦</div>
+                <div>
+                    <p class="eyebrow">TOTAL EXPERIENCE</p>
+                    <div class="xp-number-row">
+                        <strong id="totalXp">0</strong>
+                        <span>XP</span>
+                    </div>
+                    <p>Earn 10 XP for every completed task.</p>
+                </div>
+                <span id="xpFloat" class="xp-float" aria-hidden="true">+10 XP</span>
+            </article>
+
+            <article class="level-card">
+                <div class="level-card-heading">
+                    <div>
+                        <p class="eyebrow">CURRENT LEARNING LEVEL</p>
+                        <h2 id="currentLevel">Beginner</h2>
+                    </div>
+                    <div class="level-emblem" aria-hidden="true">LV</div>
+                </div>
+                <div class="level-progress-meta">
+                    <span id="levelProgressText">0 / 100 XP</span>
+                    <strong id="levelProgressPercent">0%</strong>
+                </div>
+                <div class="level-progress" role="progressbar"
+                    aria-label="Progress to the next learning level"
+                    aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <span id="levelProgressBar"></span>
+                </div>
+            </article>
+
+            <article class="achievement-summary-card">
+                <div class="achievement-summary-icon" aria-hidden="true">🏆</div>
+                <div>
+                    <p class="eyebrow">ACHIEVEMENTS</p>
+                    <div class="achievement-count-row">
+                        <strong id="unlockedAchievementCount">0</strong>
+                        <span>of 5 unlocked</span>
+                    </div>
+                    <p>Keep learning to unlock every badge.</p>
+                </div>
+            </article>
+        </section>
+
+        <section class="panel weekly-analytics" aria-labelledby="weeklyAnalyticsTitle">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR WEEK AT A GLANCE</p>
+                    <h2 id="weeklyAnalyticsTitle">Weekly Learning Activity</h2>
+                </div>
+                <div class="weekly-total" aria-label="Tasks completed this week">
+                    <strong id="weeklyTotal">0</strong>
+                    <span>completed this week</span>
+                </div>
+            </div>
+
+            <div id="weeklyChart" class="weekly-chart" role="img"
+                aria-label="Tasks completed over the last seven days">
+            </div>
+
+            <p id="weeklyEmptyMessage" class="weekly-empty-message" hidden>
+                No learning activity yet this week. Complete a task to start your chart!
+            </p>
+        </section>
+
+        <div class="content-grid">
+
+            <section id="tasks" class="panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">STAY PRODUCTIVE</p>
+                        <h2>My Learning Tasks</h2>
+                    </div>
+                    <span class="small-tag">TASK MANAGER</span>
+                </div>
+
+                <div class="task-form">
+                    <input id="taskInput" type="text"
+                        aria-label="Learning task"
+                        placeholder="What do you want to learn today?">
+
+                    <select id="categoryInput" aria-label="Task category">
+                        <option value="Python">Python</option>
+                        <option value="SQL">SQL</option>
+                        <option value="Excel">Excel</option>
+                        <option value="Power BI">Power BI</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <button id="addButton" type="button">+ Add</button>
+                    <button id="cancelTaskEdit" class="cancel-task-edit" type="button" hidden>
+                        Cancel
+                    </button>
+                </div>
+
+                <div class="filter-row">
+                    <button class="filter-button active" data-filter="all" type="button">All</button>
+                    <button class="filter-button" data-filter="pending" type="button">Pending</button>
+                    <button class="filter-button" data-filter="completed" type="button">Completed</button>
+                </div>
+
+                <ul id="taskList" class="task-list"></ul>
+                <p id="emptyMessage" class="empty-message">
+                    No tasks yet. Add your first learning task!
+                </p>
+            </section>
+
+            <section id="progress" class="panel">
+                <p class="eyebrow">YOUR ACHIEVEMENTS</p>
+                <h2>Learning Progress</h2>
+
+                <div class="progress-circle" id="progressCircle">
+                    <div>
+                        <strong id="circlePercentage">0%</strong>
+                        <span>Completed</span>
+                    </div>
+                </div>
+
+                <p class="progress-note">
+                    Every completed task takes you one step closer to your goals.
+                </p>
+
+                <div class="quote-card">
+                    <span>💡 DAILY MOTIVATION</span>
+                    <p id="quoteText">Success is the sum of small efforts repeated every day.</p>
+                    <button id="quoteButton" type="button">New motivation ↗</button>
+                </div>
+            </section>
+
+        </div>
+
+        <section id="planner" class="panel planner-panel" aria-labelledby="plannerTitle">
+            <div class="section-heading planner-heading">
+                <div>
+                    <p class="eyebrow">PLAN YOUR LEARNING</p>
+                    <h2 id="plannerTitle">Study Planner</h2>
+                </div>
+                <div class="calendar-navigation">
+                    <button id="previousMonthButton" class="calendar-nav-button"
+                        type="button" aria-label="Previous month">←</button>
+                    <strong id="calendarMonthLabel">—</strong>
+                    <button id="nextMonthButton" class="calendar-nav-button"
+                        type="button" aria-label="Next month">→</button>
+                </div>
+            </div>
+
+            <div class="planner-layout">
+                <div class="calendar-shell">
+                    <div class="calendar-weekdays" aria-hidden="true">
+                        <span>Sun</span>
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                    </div>
+                    <div id="calendarGrid" class="calendar-grid" role="grid"
+                        aria-label="Monthly study calendar"></div>
+                </div>
+
+                <aside class="planner-details" aria-label="Scheduled task details">
+                    <div class="planner-detail-heading">
+                        <div>
+                            <p class="eyebrow">SELECTED DATE</p>
+                            <h3 id="selectedDateLabel">—</h3>
+                        </div>
+                        <span id="selectedDateTaskCount" class="selected-date-count">0 tasks</span>
+                    </div>
+
+                    <form id="plannerTaskForm" class="planner-task-form">
+                        <div class="planner-form-heading">
+                            <strong id="plannerFormTitle">Schedule a task</strong>
+                            <button id="cancelPlannerEdit" class="text-button" type="button" hidden>
+                                Cancel edit
+                            </button>
+                        </div>
+
+                        <label>
+                            <span>Task name</span>
+                            <input id="plannerTaskName" type="text" maxlength="120"
+                                placeholder="What will you study?" required>
+                        </label>
+
+                        <div class="planner-form-row">
+                            <label>
+                                <span>Category</span>
+                                <select id="plannerCategory">
+                                    <option value="Python">Python</option>
+                                    <option value="SQL">SQL</option>
+                                    <option value="Excel">Excel</option>
+                                    <option value="Power BI">Power BI</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </label>
+
+                            <label>
+                                <span>Priority</span>
+                                <select id="plannerPriority">
+                                    <option value="High">High</option>
+                                    <option value="Medium" selected>Medium</option>
+                                    <option value="Low">Low</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <label>
+                            <span>Due date</span>
+                            <input id="plannerDueDate" type="date" required>
+                        </label>
+
+                        <button id="plannerSubmitButton" class="planner-submit" type="submit">
+                            Add to planner
+                        </button>
+                    </form>
+
+                    <div class="scheduled-task-section">
+                        <div class="scheduled-task-heading">
+                            <strong>Scheduled tasks</strong>
+                            <span>Priority order</span>
+                        </div>
+                        <div id="scheduledTaskList" class="scheduled-task-list"></div>
+                        <p id="scheduledTaskEmpty" class="planner-empty-message">
+                            No tasks scheduled for this date.
+                        </p>
+                    </div>
+
+                    <div class="deadline-grid">
+                        <div class="deadline-card overdue-card">
+                            <div class="deadline-card-heading">
+                                <span class="deadline-icon" aria-hidden="true">!</span>
+                                <strong>Overdue</strong>
+                            </div>
+                            <div id="overdueTaskList" class="deadline-list"></div>
+                            <p id="overdueTaskEmpty" class="deadline-empty">No overdue tasks.</p>
+                        </div>
+
+                        <div class="deadline-card upcoming-card">
+                            <div class="deadline-card-heading">
+                                <span class="deadline-icon" aria-hidden="true">↗</span>
+                                <strong>Upcoming</strong>
+                            </div>
+                            <div id="upcomingTaskList" class="deadline-list"></div>
+                            <p id="upcomingTaskEmpty" class="deadline-empty">No upcoming deadlines.</p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section id="goals" class="panel goals-panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR FUTURE STARTS HERE</p>
+                    <h2>My Learning Goals</h2>
+                </div>
+            </div>
+
+            <div class="goal-grid">
+                <div class="goal-card" data-category="Python">
+                    <div class="goal-card-top">
+                        <span class="goal-icon">🐍</span>
+                        <span class="goal-status">IN PROGRESS</span>
+                    </div>
+                    <h3>Python</h3>
+                    <p>Improve coding and problem-solving.</p>
+                    <div class="goal-progress-meta">
+                        <span>Completion</span>
+                        <strong class="goal-progress-value">0%</strong>
+                    </div>
+                    <div class="goal-progress" role="progressbar" aria-label="Python goal progress"
+                        aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <span class="goal-progress-bar"></span>
+                    </div>
+                </div>
+
+                <div class="goal-card" data-category="SQL">
+                    <div class="goal-card-top">
+                        <span class="goal-icon">🗄️</span>
+                        <span class="goal-status">IN PROGRESS</span>
+                    </div>
+                    <h3>SQL</h3>
+                    <p>Learn databases and data queries.</p>
+                    <div class="goal-progress-meta">
+                        <span>Completion</span>
+                        <strong class="goal-progress-value">0%</strong>
+                    </div>
+                    <div class="goal-progress" role="progressbar" aria-label="SQL goal progress"
+                        aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <span class="goal-progress-bar"></span>
+                    </div>
+                </div>
+
+                <div class="goal-card" data-category="Power BI">
+                    <div class="goal-card-top">
+                        <span class="goal-icon">📊</span>
+                        <span class="goal-status">IN PROGRESS</span>
+                    </div>
+                    <h3>Power BI</h3>
+                    <p>Create dashboards and reports.</p>
+                    <div class="goal-progress-meta">
+                        <span>Completion</span>
+                        <strong class="goal-progress-value">0%</strong>
+                    </div>
+                    <div class="goal-progress" role="progressbar" aria-label="Power BI goal progress"
+                        aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <span class="goal-progress-bar"></span>
+                    </div>
+                </div>
+
+                <div class="goal-card" data-category="Excel">
+                    <div class="goal-card-top">
+                        <span class="goal-icon">📈</span>
+                        <span class="goal-status">IN PROGRESS</span>
+                    </div>
+                    <h3>Excel</h3>
+                    <p>Master spreadsheets and analysis.</p>
+                    <div class="goal-progress-meta">
+                        <span>Completion</span>
+                        <strong class="goal-progress-value">0%</strong>
+                    </div>
+                    <div class="goal-progress" role="progressbar" aria-label="Excel goal progress"
+                        aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <span class="goal-progress-bar"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="assistant" class="panel assistant-panel" aria-labelledby="assistantTitle">
+            <div class="section-heading assistant-heading">
+                <div>
+                    <p class="eyebrow">SMART STUDY SUPPORT</p>
+                    <h2 id="assistantTitle">AI Study Assistant</h2>
+                    <p class="assistant-caption">
+                        Smart suggestions based on your SkillTrack data. No live AI service is connected.
+                    </p>
+                </div>
+                <span class="assistant-status"><span aria-hidden="true"></span> Local assistant</span>
+            </div>
+
+            <div class="assistant-layout">
+                <div class="assistant-chat-shell">
+                    <div id="assistantChat" class="assistant-chat" role="log"
+                        aria-live="polite" aria-label="AI study assistant conversation"></div>
+
+                    <div id="assistantTyping" class="typing-indicator" hidden aria-label="Assistant is typing">
+                        <span></span><span></span><span></span>
+                    </div>
+
+                    <form id="assistantForm" class="assistant-form">
+                        <label for="assistantInput" class="sr-only">Ask the study assistant</label>
+                        <input id="assistantInput" type="text" maxlength="300"
+                            placeholder="Ask for a study plan or progress insight..." autocomplete="off">
+                        <button type="submit" aria-label="Send message">→</button>
+                    </form>
+                </div>
+
+                <aside class="assistant-actions" aria-label="Quick study assistant actions">
+                    <div>
+                        <p class="eyebrow">QUICK ACTIONS</p>
+                        <h3>Get a smart suggestion</h3>
+                    </div>
+                    <button type="button" data-assistant-action="plan">
+                        <span aria-hidden="true">▦</span>
+                        <span><strong>Create My Study Plan</strong><small>Build a focused schedule</small></span>
+                    </button>
+                    <button type="button" data-assistant-action="today">
+                        <span aria-hidden="true">◎</span>
+                        <span><strong>What Should I Learn Today?</strong><small>Find your next best task</small></span>
+                    </button>
+                    <button type="button" data-assistant-action="progress">
+                        <span aria-hidden="true">↗</span>
+                        <span><strong>Analyze My Progress</strong><small>Review wins and missed deadlines</small></span>
+                    </button>
+                    <button type="button" data-assistant-action="breakdown">
+                        <span aria-hidden="true">⌁</span>
+                        <span><strong>Break Down My Learning Goal</strong><small>Turn a goal into small steps</small></span>
+                    </button>
+                    <button id="clearAssistantHistory" class="clear-assistant-history" type="button">
+                        Clear chat history
+                    </button>
+                </aside>
+            </div>
+        </section>
+
+        <section id="achievements" class="panel achievements-panel"
+            aria-labelledby="achievementsTitle">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR REWARD JOURNEY</p>
+                    <h2 id="achievementsTitle">Achievements</h2>
+                </div>
+                <span class="small-tag">BADGES &amp; MILESTONES</span>
+            </div>
+            <div id="achievementGrid" class="achievement-grid"></div>
+        </section>
+
+        <section id="settings" class="panel settings-panel" aria-labelledby="settingsTitle">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PERSONALIZE YOUR WORKSPACE</p>
+                    <h2 id="settingsTitle">Profile &amp; Settings</h2>
+                </div>
+                <span class="small-tag">LOCAL DATA</span>
+            </div>
+
+            <div class="settings-layout">
+                <form id="profileSettingsForm" class="settings-card">
+                    <div>
+                        <strong>Student profile</strong>
+                        <p>Saved only in this browser.</p>
+                    </div>
+                    <label>
+                        <span>Display name</span>
+                        <input id="profileNameInput" type="text" maxlength="60" required>
+                    </label>
+                    <label>
+                        <span>Email</span>
+                        <input id="profileEmailInput" type="email" maxlength="120"
+                            placeholder="student@example.com">
+                    </label>
+                    <button type="submit">Save profile</button>
+                    <p id="profileSaveStatus" class="settings-status" role="status" aria-live="polite"></p>
+                </form>
+
+                <div class="settings-card">
+                    <div>
+                        <strong>Workspace preferences</strong>
+                        <p>Preferences persist after refreshing.</p>
+                    </div>
+                    <label class="toggle-setting">
+                        <span>
+                            <strong>Weekly reminders</strong>
+                            <small>Show a reminder in notifications.</small>
+                        </span>
+                        <input id="weeklyReminderSetting" type="checkbox">
+                    </label>
+                    <label class="toggle-setting">
+                        <span>
+                            <strong>Compact task cards</strong>
+                            <small>Reduce spacing in My Tasks.</small>
+                        </span>
+                        <input id="compactTasksSetting" type="checkbox">
+                    </label>
+                    <p id="settingsSaveStatus" class="settings-status" role="status" aria-live="polite"></p>
+                </div>
+
+                <div class="settings-card export-card">
+                    <div>
+                        <strong>Export your learning data</strong>
+                        <p>Download tasks, progress, rewards, and profile settings.</p>
+                    </div>
+                    <div class="export-actions">
+                        <button id="exportJsonButton" type="button">Export JSON</button>
+                        <button id="exportCsvButton" type="button">Export CSV</button>
+                    </div>
+                    <p id="exportStatus" class="settings-status" role="status" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            Made with purpose ✦ SkillTrack
+        </footer>
+
+    </main>
+</div>
+
+<div id="achievementToast" class="achievement-toast" role="status" aria-live="polite" hidden>
+    <div class="toast-badge" aria-hidden="true">★</div>
+    <div>
+        <strong id="achievementToastTitle">Achievement unlocked!</strong>
+        <p id="achievementToastMessage">You earned a new badge.</p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
