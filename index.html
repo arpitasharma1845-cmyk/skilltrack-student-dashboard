@@ -856,6 +856,13 @@
                         </span>
                         <input id="compactTasksSetting" type="checkbox">
                     </label>
+                    <label class="toggle-setting">
+                        <span>
+                            <strong>Voice Guide</strong>
+                            <small>Automatically explain each dashboard section.</small>
+                        </span>
+                        <input id="voiceGuideSetting" type="checkbox">
+                    </label>
                     <p id="settingsSaveStatus" class="settings-status" role="status" aria-live="polite"></p>
                 </div>
 
@@ -879,6 +886,36 @@
 
     </main>
 </div>
+
+<aside id="voiceGuide" class="voice-guide" aria-label="SkillTrack Voice Guide">
+    <div class="voice-guide-header">
+        <div class="voice-guide-orb" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="voice-guide-title">
+            <strong>SkillTrack Voice Guide</strong>
+            <span id="voiceGuideStatus" role="status" aria-live="polite">Ready</span>
+        </div>
+        <button id="voiceGuideTogglePanel" class="voice-guide-icon-button"
+            type="button" aria-label="Minimize voice guide" aria-expanded="true">−</button>
+    </div>
+
+    <div id="voiceGuidePanel" class="voice-guide-panel">
+        <p id="voiceGuideTranscript" class="voice-guide-transcript">
+            Welcome to SkillTrack. Your student learning and productivity dashboard is ready.
+        </p>
+        <div class="voice-guide-controls" aria-label="Voice guide controls">
+            <button id="voiceGuidePlay" type="button" aria-label="Play narration">▶ <span>Play</span></button>
+            <button id="voiceGuidePause" type="button" aria-label="Pause narration">Ⅱ <span>Pause</span></button>
+            <button id="voiceGuideStop" type="button" aria-label="Stop narration">■ <span>Stop</span></button>
+            <button id="voiceGuideReplay" type="button" aria-label="Replay narration">↻ <span>Replay</span></button>
+            <button id="voiceGuideMute" type="button" aria-label="Mute narration"
+                aria-pressed="false">🔊 <span>Mute</span></button>
+        </div>
+    </div>
+</aside>
 
 <div id="achievementToast" class="achievement-toast" role="status" aria-live="polite" hidden>
     <div class="toast-badge" aria-hidden="true">★</div>

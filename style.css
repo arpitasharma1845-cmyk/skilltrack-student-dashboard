@@ -2391,6 +2391,186 @@ body.dark .upcoming-card .deadline-icon {
     background: var(--primary-light);
 }
 
+.voice-guide {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 1000;
+    width: min(360px, calc(100% - 28px));
+    overflow: hidden;
+    border: 1px solid rgba(113, 88, 226, 0.24);
+    border-radius: 18px;
+    background: var(--surface);
+    background: color-mix(in srgb, var(--surface) 96%, transparent);
+    box-shadow: 0 18px 44px rgba(39, 35, 82, 0.18);
+    backdrop-filter: blur(16px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.voice-guide[hidden] {
+    display: none;
+}
+
+.voice-guide-header {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.voice-guide-orb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #9a86f0, var(--primary-dark));
+    box-shadow: 0 8px 18px rgba(113, 88, 226, 0.28);
+}
+
+.voice-guide-orb span {
+    width: 3px;
+    height: 10px;
+    border-radius: 3px;
+    background: #fff;
+    opacity: 0.78;
+}
+
+.voice-guide.speaking .voice-guide-orb {
+    animation: voice-guide-pulse 1.4s ease-in-out infinite;
+}
+
+.voice-guide.speaking .voice-guide-orb span {
+    animation: voice-guide-wave 0.65s ease-in-out infinite alternate;
+}
+
+.voice-guide.speaking .voice-guide-orb span:nth-child(2) {
+    animation-delay: 0.18s;
+}
+
+.voice-guide.speaking .voice-guide-orb span:nth-child(3) {
+    animation-delay: 0.34s;
+}
+
+.voice-guide-title {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+    flex: 1;
+}
+
+.voice-guide-title strong {
+    font-size: 12px;
+}
+
+.voice-guide-title span {
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.voice-guide-icon-button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface-soft);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.voice-guide-panel {
+    display: grid;
+    gap: 12px;
+    padding: 14px;
+}
+
+.voice-guide-panel.collapsed {
+    display: none;
+}
+
+.voice-guide-transcript {
+    max-height: 92px;
+    overflow-y: auto;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.55;
+}
+
+.voice-guide-controls {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.voice-guide-controls button {
+    display: grid;
+    place-items: center;
+    gap: 2px;
+    min-height: 44px;
+    padding: 5px 3px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface-soft);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 13px;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.voice-guide-controls button span {
+    font-size: 8px;
+    font-weight: 700;
+}
+
+.voice-guide-controls button:hover:not(:disabled) {
+    border-color: rgba(113, 88, 226, 0.45);
+    background: var(--primary-light);
+    transform: translateY(-1px);
+}
+
+.voice-guide-controls button:disabled {
+    cursor: not-allowed;
+    opacity: 0.42;
+}
+
+.voice-guide-controls button[aria-pressed="true"] {
+    border-color: rgba(113, 88, 226, 0.45);
+    background: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+.voice-guide.disabled {
+    opacity: 0.72;
+}
+
+@keyframes voice-guide-pulse {
+    0%,
+    100% {
+        box-shadow: 0 8px 18px rgba(113, 88, 226, 0.28);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 8px 26px rgba(113, 88, 226, 0.48);
+        transform: scale(1.06);
+    }
+}
+
+@keyframes voice-guide-wave {
+    from {
+        height: 7px;
+    }
+    to {
+        height: 17px;
+    }
+}
+
 @keyframes pulse {
     0%,
     100% {
@@ -2774,6 +2954,16 @@ body.dark .upcoming-card .deadline-icon {
 
     .chat-message {
         max-width: 92%;
+    }
+
+    .voice-guide {
+        right: 14px;
+        bottom: 14px;
+        width: calc(100% - 28px);
+    }
+
+    .voice-guide-controls button {
+        min-height: 42px;
     }
 }
 

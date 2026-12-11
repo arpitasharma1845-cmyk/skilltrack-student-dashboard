@@ -98,6 +98,7 @@ const profileSettingsForm = document.getElementById("profileSettingsForm");
 const profileSaveStatus = document.getElementById("profileSaveStatus");
 const weeklyReminderSetting = document.getElementById("weeklyReminderSetting");
 const compactTasksSetting = document.getElementById("compactTasksSetting");
+const voiceGuideSetting = document.getElementById("voiceGuideSetting");
 const settingsSaveStatus = document.getElementById("settingsSaveStatus");
 const exportJsonButton = document.getElementById("exportJsonButton");
 const exportCsvButton = document.getElementById("exportCsvButton");
@@ -116,6 +117,10 @@ function showDashboard() {
     ) {
         history.replaceState(null, "", "#dashboard");
     }
+
+    if (typeof voiceGuide !== "undefined") {
+        voiceGuide.onDashboardOpened();
+    }
 }
 
 function showLanding() {
@@ -126,6 +131,10 @@ function showLanding() {
 
     if (window.location.hash !== "#home") {
         history.replaceState(null, "", "#home");
+    }
+
+    if (typeof voiceGuide !== "undefined") {
+        voiceGuide.onLeavingDashboard();
     }
 }
 
@@ -235,7 +244,9 @@ function loadSettings() {
             email: ""
         },
         weeklyReminders: true,
-        compactTasks: false
+        compactTasks: false,
+        voiceGuideEnabled: true,
+        voiceGuideMuted: false
     };
 
     try {
@@ -260,7 +271,13 @@ function loadSettings() {
                 : defaults.weeklyReminders,
             compactTasks: typeof parsedSettings.compactTasks === "boolean"
                 ? parsedSettings.compactTasks
-                : defaults.compactTasks
+                : defaults.compactTasks,
+            voiceGuideEnabled: typeof parsedSettings.voiceGuideEnabled === "boolean"
+                ? parsedSettings.voiceGuideEnabled
+                : defaults.voiceGuideEnabled,
+            voiceGuideMuted: typeof parsedSettings.voiceGuideMuted === "boolean"
+                ? parsedSettings.voiceGuideMuted
+                : defaults.voiceGuideMuted
         };
     } catch (error) {
         console.warn("SkillTrack could not load settings.", error);
@@ -1675,6 +1692,7 @@ function calculateStreak() {
         profileEmailInput.value = settings.profile.email;
         weeklyReminderSetting.checked = settings.weeklyReminders;
         compactTasksSetting.checked = settings.compactTasks;
+        voiceGuideSetting.checked = settings.voiceGuideEnabled;
         document.body.classList.toggle("compact-tasks", settings.compactTasks);
         notificationDot.hidden = !settings.weeklyReminders;
         notificationMessage.textContent = settings.weeklyReminders
@@ -1734,6 +1752,8 @@ function calculateStreak() {
             preferences: {
                 weeklyReminders: settings.weeklyReminders,
                 compactTasks: settings.compactTasks,
+                voiceGuideEnabled: settings.voiceGuideEnabled,
+                voiceGuideMuted: settings.voiceGuideMuted,
                 theme: localStorage.getItem("skilltrackTheme") || "light"
             },
             tasks,
@@ -1804,14 +1824,28 @@ function calculateStreak() {
         setSettingsStatus(settingsSaveStatus, "Preference saved.");
     });
 
+    voiceGuideSetting.addEventListener("change", () => {
+        settings.voiceGuideEnabled = voiceGuideSetting.checked;
+        saveSettings();
+        applySettings();
+
+        if (typeof voiceGuide !== "undefined") {
+            voiceGuide.applyPreferences();
+        }
+
+        setSettingsStatus(
+            settingsSaveStatus,
+            settings.voiceGuideEnabled
+                ? "Voice Guide enabled."
+                : "Voice Guide disabled."
+        );
+    });
+
     exportJsonButton.addEventListener("click", exportTasksAsJson);
     exportCsvButton.addEventListener("click", exportTasksAsCsv);
 
     document.querySelector("[data-profile-settings]").addEventListener("click", () => {
-        document.getElementById("settings").scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
+        navigateToSection("settings");
     });
 
     cancelTaskEdit.addEventListener("click", () => {
@@ -1840,15 +1874,50 @@ taskSearch.addEventListener("input", event => {
     renderTasks();
 });
 
-// Keep navigation feedback aligned with the selected section
-document.querySelectorAll(".nav-link").forEach(link => {
-    link.addEventListener("click", () => {
-        document.querySelectorAll(".nav-link").forEach(item => {
-            item.classList.remove("active");
-        });
-
-        link.classList.add("active");
+function setActiveSection(sectionId) {
+    document.querySelectorAll(".nav-link").forEach(item => {
+        item.classList.toggle("active", item.hash === `#${sectionId}`);
     });
+}
+
+function handleSectionNavigation(sectionId) {
+    const normalizedId = sectionId === "dashboard" ? "overview" : sectionId;
+
+    if (!VOICE_NARRATIONS[normalizedId]) return;
+
+    setActiveSection(normalizedId);
+
+    if (typeof voiceGuide !== "undefined") {
+        voiceGuide.onSectionOpened(normalizedId);
+    }
+}
+
+function navigateToSection(sectionId) {
+    const nextHash = `#${sectionId}`;
+
+    if (window.location.hash === nextHash) {
+        handleSectionNavigation(sectionId);
+        document.getElementById(sectionId)?.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+        return;
+    }
+
+    window.location.hash = nextHash;
+}
+
+// Keep navigation feedback aligned with the selected section.
+document.querySelectorAll(".nav-link, .welcome-action").forEach(link => {
+    link.addEventListener("click", () => {
+        handleSectionNavigation(link.hash.slice(1));
+    });
+});
+
+window.addEventListener("hashchange", () => {
+    if (!dashboardHashes.includes(window.location.hash)) return;
+
+    handleSectionNavigation(window.location.hash.slice(1));
 });
 
 // Add task button
@@ -1976,6 +2045,400 @@ const dashboardHashes = [
     "#assistant",
     "#settings"
 ];
+
+const VOICE_NARRATIONS = {
+    welcome: "Welcome to SkillTrack, your student learning and productivity dashboard. You can organize your tasks, plan your studies, track weekly progress, set learning goals, earn experience points and achievements, and get helpful study suggestions. Use the navigation to explore each section.",
+    overview: "This dashboard gives you a quick overview of your learning activity. Review your total tasks, completed tasks, completion rate, current streak, experience points, learning level, and achievements. The weekly activity chart shows the tasks you completed over the last seven days.",
+    tasks: "In My Learning Tasks, you can add a task, choose its category, edit it, filter tasks by all, pending or completed, mark tasks as complete, and delete tasks you no longer need. Your task list is saved in this browser.",
+    progress: "The Learning Progress section shows your overall completion percentage and weekly learning activity. The chart visualizes completed tasks across the last seven days, helping you monitor your progress and consistency.",
+    planner: "The Study Planner helps you organize scheduled learning. Move between months, select a date, add tasks with a category and priority, edit scheduled tasks, and review overdue and upcoming deadlines.",
+    achievements: "The Achievements section rewards your learning progress. Complete tasks to earn ten experience points, move through learning levels, maintain a streak, and unlock badges for milestones such as your first task, ten completed tasks, fifty completed tasks, consistency, and completed learning goals.",
+    assistant: "The Study Assistant provides local study suggestions based on your SkillTrack data. You can request a study plan, ask what to learn next, analyze your progress, or break a learning goal into manageable steps.",
+    goals: "My Learning Goals organizes your learning by Python, SQL, Power BI, and Excel. Each goal shows its completion percentage, which updates as you complete tasks in that category.",
+    settings: "Profile and Settings lets you personalize your display name, manage weekly reminders and compact task cards, export your learning data, and enable or disable the Voice Guide. Your preferences are saved in this browser."
+};
+
+const voiceGuide = {
+    supported: (
+        "speechSynthesis" in window &&
+        "SpeechSynthesisUtterance" in window &&
+        typeof window.speechSynthesis.speak === "function"
+    ),
+    activeUtterance: null,
+    currentKey: null,
+    lastNarratedKey: null,
+    speechToken: 0,
+    state: "idle",
+    speechStarted: false,
+    welcomeShown: false,
+    elements: {
+        widget: document.getElementById("voiceGuide"),
+        status: document.getElementById("voiceGuideStatus"),
+        transcript: document.getElementById("voiceGuideTranscript"),
+        panel: document.getElementById("voiceGuidePanel"),
+        togglePanel: document.getElementById("voiceGuideTogglePanel"),
+        play: document.getElementById("voiceGuidePlay"),
+        pause: document.getElementById("voiceGuidePause"),
+        stop: document.getElementById("voiceGuideStop"),
+        replay: document.getElementById("voiceGuideReplay"),
+        mute: document.getElementById("voiceGuideMute")
+    },
+
+    initialize() {
+        this.elements.togglePanel.addEventListener("click", () => {
+            const collapsed = this.elements.panel.classList.toggle("collapsed");
+            this.elements.togglePanel.textContent = collapsed ? "+" : "−";
+            this.elements.togglePanel.setAttribute(
+                "aria-label",
+                collapsed ? "Expand voice guide" : "Minimize voice guide"
+            );
+            this.elements.togglePanel.setAttribute(
+                "aria-expanded",
+                String(!collapsed)
+            );
+        });
+
+        this.elements.play.addEventListener("click", () => {
+            if (this.state === "paused") {
+                this.resume();
+            } else {
+                this.replay();
+            }
+        });
+        this.elements.pause.addEventListener("click", () => {
+            if (this.state === "paused") {
+                this.resume();
+            } else {
+                this.pause();
+            }
+        });
+        this.elements.stop.addEventListener("click", () => this.stop());
+        this.elements.replay.addEventListener("click", () => this.replay());
+        this.elements.mute.addEventListener("click", () => this.toggleMute());
+
+        window.addEventListener("beforeunload", () => {
+            if (this.supported) {
+                try {
+                    window.speechSynthesis.cancel();
+                } catch (error) {
+                    console.warn("SkillTrack Voice Guide could not clean up speech.", error);
+                }
+            }
+        });
+
+        this.applyPreferences();
+        this.setTranscript(VOICE_NARRATIONS.welcome);
+        this.welcomeShown = true;
+        this.speak("welcome");
+    },
+
+    getPreferredVoice() {
+        if (!this.supported) return null;
+
+        const voices = window.speechSynthesis.getVoices();
+        const preferredNames = [
+            "samantha",
+            "google uk english female",
+            "microsoft zira",
+            "female"
+        ];
+
+        return voices.find(voice =>
+            preferredNames.some(name => voice.name.toLowerCase().includes(name))
+        ) ||
+            voices.find(voice =>
+                voice.lang.toLowerCase().startsWith("en-in")
+            ) ||
+            voices.find(voice =>
+                voice.lang.toLowerCase().startsWith("en")
+            ) ||
+            null;
+    },
+
+    setTranscript(text) {
+        this.elements.transcript.textContent = text;
+    },
+
+    setStatus(text) {
+        this.elements.status.textContent = text;
+    },
+
+    updateControls() {
+        const disabled = !settings.voiceGuideEnabled || !this.supported;
+        const hasNarration = Boolean(this.currentKey);
+        const isSpeaking = this.state === "speaking";
+        const isPaused = this.state === "paused";
+
+        this.elements.widget.classList.toggle("disabled", disabled);
+        this.elements.widget.classList.toggle("speaking", isSpeaking);
+        this.elements.play.disabled = disabled || isSpeaking || settings.voiceGuideMuted;
+        this.elements.pause.disabled = disabled || (!isSpeaking && !isPaused);
+        this.elements.stop.disabled = disabled || (!isSpeaking && !isPaused);
+        this.elements.replay.disabled = disabled || !hasNarration || settings.voiceGuideMuted;
+        this.elements.mute.disabled = disabled;
+        this.elements.pause.textContent = isPaused
+            ? "▶ Resume"
+            : "Ⅱ Pause";
+        this.elements.pause.setAttribute(
+            "aria-label",
+            isPaused ? "Resume narration" : "Pause narration"
+        );
+        this.elements.mute.textContent = settings.voiceGuideMuted
+            ? "🔇 Unmute"
+            : "🔊 Mute";
+        this.elements.mute.setAttribute(
+            "aria-label",
+            settings.voiceGuideMuted ? "Unmute narration" : "Mute narration"
+        );
+        this.elements.mute.setAttribute(
+            "aria-pressed",
+            String(settings.voiceGuideMuted)
+        );
+    },
+
+    stop(showStatus = true) {
+        this.speechToken++;
+        this.activeUtterance = null;
+        this.state = "idle";
+
+        if (this.supported) {
+            try {
+                window.speechSynthesis.cancel();
+            } catch (error) {
+                console.warn("SkillTrack Voice Guide could not stop speech.", error);
+            }
+        }
+
+        if (showStatus) {
+            this.setStatus(
+                settings.voiceGuideMuted
+                    ? "Muted"
+                    : settings.voiceGuideEnabled
+                        ? "Stopped"
+                        : "Voice Guide disabled"
+            );
+        }
+
+        this.updateControls();
+    },
+
+    speak(key, force = false) {
+        const narration = VOICE_NARRATIONS[key];
+
+        if (!narration) return;
+
+        this.currentKey = key;
+        this.setTranscript(narration);
+
+        if (!settings.voiceGuideEnabled) {
+            this.setStatus("Voice Guide disabled");
+            this.updateControls();
+            return;
+        }
+
+        if (!this.supported) {
+            this.setStatus("Speech is unavailable in this browser. The transcript is shown below.");
+            this.updateControls();
+            return;
+        }
+
+        if (settings.voiceGuideMuted) {
+            this.setStatus("Muted");
+            this.updateControls();
+            return;
+        }
+
+        if (!force && this.activeUtterance && this.currentKey === key) {
+            return;
+        }
+
+        this.stop(false);
+        const token = ++this.speechToken;
+        const utterance = new SpeechSynthesisUtterance(narration);
+        const voice = this.getPreferredVoice();
+
+        utterance.lang = voice?.lang || "en-IN";
+        utterance.rate = 0.92;
+        utterance.pitch = 1.05;
+        utterance.volume = 1;
+
+        if (voice) {
+            utterance.voice = voice;
+        }
+
+        utterance.onstart = () => {
+            if (token !== this.speechToken) return;
+            this.speechStarted = true;
+            this.state = "speaking";
+            this.setStatus("Speaking");
+            this.updateControls();
+        };
+
+        utterance.onend = () => {
+            if (token !== this.speechToken) return;
+            this.activeUtterance = null;
+            this.state = "idle";
+            this.setStatus("Finished");
+            this.updateControls();
+        };
+
+        utterance.onerror = event => {
+            if (
+                token !== this.speechToken ||
+                event.error === "canceled" ||
+                event.error === "interrupted"
+            ) {
+                return;
+            }
+
+            this.activeUtterance = null;
+            this.state = "idle";
+            this.setStatus("Narration could not be played. Use Replay to try again.");
+            console.warn("SkillTrack Voice Guide could not play narration.", event.error);
+            this.updateControls();
+        };
+
+        this.activeUtterance = utterance;
+        this.state = "speaking";
+        this.speechStarted = false;
+        this.setStatus("Preparing narration");
+        this.updateControls();
+
+        try {
+            window.speechSynthesis.speak(utterance);
+        } catch (error) {
+            this.activeUtterance = null;
+            this.state = "idle";
+            this.setStatus("Narration could not be played. Use Replay to try again.");
+            console.warn("SkillTrack Voice Guide could not play narration.", error);
+            this.updateControls();
+        }
+    },
+
+    pause() {
+        if (
+            !this.supported ||
+            this.state !== "speaking"
+        ) {
+            return;
+        }
+
+        try {
+            window.speechSynthesis.pause();
+            this.state = "paused";
+            this.setStatus("Paused");
+            this.updateControls();
+        } catch (error) {
+            this.setStatus("Narration could not be paused.");
+            console.warn("SkillTrack Voice Guide could not pause narration.", error);
+        }
+    },
+
+    resume() {
+        if (
+            !this.supported ||
+            this.state !== "paused"
+        ) {
+            return;
+        }
+
+        try {
+            window.speechSynthesis.resume();
+            this.state = "speaking";
+            this.setStatus("Speaking");
+            this.updateControls();
+        } catch (error) {
+            this.setStatus("Narration could not be resumed.");
+            console.warn("SkillTrack Voice Guide could not resume narration.", error);
+        }
+    },
+
+    replay() {
+        if (!this.currentKey || !settings.voiceGuideEnabled) return;
+        this.speak(this.currentKey, true);
+    },
+
+    toggleMute() {
+        settings.voiceGuideMuted = !settings.voiceGuideMuted;
+        saveSettings();
+        applySettings();
+
+        if (settings.voiceGuideMuted) {
+            this.stop(false);
+            this.setStatus("Muted");
+        } else if (this.currentKey) {
+            this.speak(this.currentKey, true);
+        }
+
+        this.updateControls();
+    },
+
+    applyPreferences() {
+        this.updateControls();
+
+        if (!settings.voiceGuideEnabled) {
+            this.stop(false);
+            this.setStatus("Voice Guide disabled");
+            return;
+        }
+
+        if (settings.voiceGuideMuted) {
+            this.stop(false);
+            this.setStatus("Muted");
+            return;
+        }
+
+        if (
+            this.currentKey &&
+            this.lastNarratedKey === this.currentKey
+        ) {
+            this.speak(this.currentKey, true);
+        }
+    },
+
+    onDashboardOpened() {
+        if (!this.welcomeShown) {
+            this.welcomeShown = true;
+            this.lastNarratedKey = "welcome";
+            this.speak("welcome");
+            return;
+        }
+
+        if (
+            this.currentKey === "welcome" &&
+            !this.speechStarted &&
+            settings.voiceGuideEnabled &&
+            !settings.voiceGuideMuted
+        ) {
+            this.speak("welcome", true);
+        }
+    },
+
+    onSectionOpened(sectionId) {
+        if (!VOICE_NARRATIONS[sectionId]) return;
+
+        this.currentKey = sectionId;
+        this.setTranscript(VOICE_NARRATIONS[sectionId]);
+
+        if (this.lastNarratedKey === sectionId) {
+            if (!settings.voiceGuideEnabled) {
+                this.setStatus("Voice Guide disabled");
+            }
+            this.updateControls();
+            return;
+        }
+
+        this.lastNarratedKey = sectionId;
+        this.speak(sectionId);
+    },
+
+    onLeavingDashboard() {
+        this.stop(false);
+        this.setStatus("Ready");
+    }
+};
+
+voiceGuide.initialize();
 
 if (dashboardHashes.includes(window.location.hash)) {
     showDashboard();
